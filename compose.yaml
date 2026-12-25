@@ -1,0 +1,44 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${APP_PORT:-8000}:80"
+    env_file:
+      - .env
+    volumes:
+      - app_storage:/var/www/html/storage
+      - app_database:/var/www/html/database
+    restart: unless-stopped
+
+  mariadb:
+    image: mariadb:11
+    profiles: ["mariadb"]
+    environment:
+      MARIADB_DATABASE: "${DB_DATABASE:-app_db}"
+      MARIADB_ROOT_PASSWORD: "${DB_PASSWORD:-secret}"
+    ports:
+      - "${FORWARD_DB_PORT:-3306}:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    restart: unless-stopped
+
+  pgsql:
+    image: postgres:17-alpine
+    profiles: ["pgsql"]
+    environment:
+      POSTGRES_DB: "${DB_DATABASE:-app_db}"
+      POSTGRES_USER: "${DB_USERNAME:-postgres}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:-secret}"
+    ports:
+      - "${FORWARD_PGSQL_PORT:-5432}:5432"
+    volumes:
+      - pgsql_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  app_storage:
+  app_database:
+  mariadb_data:
+  pgsql_data:

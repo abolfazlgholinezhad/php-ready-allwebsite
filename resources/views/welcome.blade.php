@@ -1,15 +1,20 @@
 @extends('layouts.app')
 
+@section('description', 'کیت پایه فارسی Laravel 13 با Livewire 4، Tailwind CSS v4، فونت وزیرمتن، تاریخ شمسی و REST API.')
+
 @section('content')
     <div class="flex min-h-screen items-center justify-center p-6">
         <div class="w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <div class="mb-4 flex items-center justify-between">
-                <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
-                    آماده توسعه
-                </span>
-                <span class="text-xs text-slate-500 dark:text-slate-400">
-                    {{ now()->toJalali('l j F Y', true) }}
-                </span>
+            <div class="mb-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
+                        آماده توسعه
+                    </span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">
+                        {{ now()->toJalali('l j F Y', true) }}
+                    </span>
+                </div>
+                <x-theme-toggle />
             </div>
 
             <h1 class="mb-2 text-2xl font-bold">
@@ -32,6 +37,13 @@
                 >
                     خروجی OpenAPI JSON
                 </a>
+                <button
+                    type="button"
+                    onclick="window.dispatchEvent(new CustomEvent('toast', { detail: { type: 'success', message: 'سیستم اعلان‌های Toast با موفقیت فعال است!' } }))"
+                    class="rounded-xl border border-emerald-300 px-4 py-2.5 text-sm font-medium text-emerald-700 transition hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-300 dark:hover:bg-emerald-950"
+                >
+                    تست اعلان Toast
+                </button>
             </div>
         </div>
     </div>
